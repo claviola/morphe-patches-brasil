@@ -28,6 +28,8 @@ internal object Constants {
         targets = listOf(
             // Version the patches were developed and verified against.
             AppTarget(version = "2.358.0"),
+            // Fingerprint and decoded-method re-check only; not yet run on a device.
+            AppTarget(version = "2.359.0", isExperimental = true),
         ),
     )
 }
