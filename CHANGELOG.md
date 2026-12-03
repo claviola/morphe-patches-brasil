@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-03)
+
+### ✨ New Features
+
+* Support Globoplay Android TV 2.359.0 (experimental) ([6e959ed](https://github.com/claviola/morphe-patches-brasil/commit/6e959ed735b38e04535442d466dc99bda5455069))
+
 ## [1.0.0-dev.2](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-03)
 
 ### ✨ New Features

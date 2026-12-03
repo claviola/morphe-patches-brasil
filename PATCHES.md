@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.2** (`dev`) · **9 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **9 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Globoplay (Android TV) (com.globo.globotv)
 
-**Supported versions:** `2.358.0`
+**Supported versions:** `2.358.0` `experimental 2.359.0`
 
 | Patch | Details |
 |---|---|

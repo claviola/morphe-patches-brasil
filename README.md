@@ -52,11 +52,11 @@ https://github.com/claviola/morphe-patches-brasil
 ## 🩹 Lista de patches
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.2](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.3](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Globoplay (Android TV)**](PATCHES.md#globoplay-android-tv-comgloboglobotv) | 9 | `2.358.0` | [`com.globo.globotv`](https://play.google.com/store/apps/details?id=com.globo.globotv) |
+| 1 | [**Globoplay (Android TV)**](PATCHES.md#globoplay-android-tv-comgloboglobotv) | 9 | `2.358.0`, `experimental 2.359.0` | [`com.globo.globotv`](https://play.google.com/store/apps/details?id=com.globo.globotv) |
 <!-- PATCHES_END -->
 
 ## 🔧 Notas técnicas
