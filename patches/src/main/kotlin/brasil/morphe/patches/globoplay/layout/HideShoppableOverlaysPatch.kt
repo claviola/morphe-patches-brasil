@@ -11,8 +11,9 @@ private val logger: Logger = Logger.getLogger("HideShoppableOverlaysPatch")
 
 @Suppress("unused")
 val hideShoppableOverlaysPatch = bytecodePatch(
-    name = "Hide shoppable overlays",
-    description = "Disables shoppable product overlays via the remote-config flag.",
+    name = "Ocultar vitrines de produtos",
+    description = "Esconde os painéis de produtos à venda que aparecem por cima do vídeo " +
+        "em alguns programas.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)

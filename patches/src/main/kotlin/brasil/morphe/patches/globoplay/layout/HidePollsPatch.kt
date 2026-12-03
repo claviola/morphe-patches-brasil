@@ -11,8 +11,8 @@ private val logger: Logger = Logger.getLogger("HidePollsPatch")
 
 @Suppress("unused")
 val hidePollsPatch = bytecodePatch(
-    name = "Hide polls",
-    description = "Disables interactive poll panels via the remote-config flag.",
+    name = "Ocultar enquetes",
+    description = "Esconde os painéis de enquete que aparecem durante alguns programas.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)

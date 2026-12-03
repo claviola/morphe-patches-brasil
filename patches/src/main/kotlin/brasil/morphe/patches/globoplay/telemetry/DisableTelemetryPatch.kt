@@ -1,7 +1,6 @@
 package brasil.morphe.patches.globoplay.telemetry
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -59,23 +58,23 @@ private fun MutableMethod.returnUnitEarly() {
 
 @Suppress("unused")
 val disableTelemetryPatch = bytecodePatch(
-    name = "Disable telemetry",
-    description = "Disables Horizon, Firebase Analytics wrapper, NPAW, AppsFlyer, " +
-        "GloboID TrackID and player telemetry plugins, blocks telemetry hosts in OkHttp, " +
-        "and stops the app's A/B-test requests that carry account identifiers.",
+    name = "Bloquear rastreamento e relatórios de uso",
+    description = "Impede que o app informe o que você assiste, como você usa o aplicativo " +
+        "e quando ele apresenta falhas.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+
+    dependsOn(disableFirebaseReportingManifestPatch)
 
     extendWith("extensions/extension.mpe")
 
     val blockPlayerPlugins by booleanOption(
         key = "blockPlayerPlugins",
         default = true,
-        title = "Block player telemetry plugins",
-        description = "Prevent the player from registering the Horizon, Youbora, GA and hits " +
-            "telemetry plugins. The traffic is already silenced by the other hooks; " +
-            "turn this off if playback misbehaves.",
+        title = "Bloquear medidores de audiência do player",
+        description = "Impede o player de registrar medidores de audiência. " +
+            "Desative se a reprodução apresentar problemas.",
     )
 
     execute {
@@ -112,7 +111,7 @@ val disableTelemetryPatch = bytecodePatch(
         // 1.9 Clappr plugin loader: refuse to register telemetry plugins.
         if (blockPlayerPlugins != false) {
             PlayerPluginRegisterFingerprint.hookOrLog(logger) {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-virtual {p0}, Lio/clappr/player/plugin/PluginEntry;->getName()Ljava/lang/String;
@@ -162,6 +161,11 @@ val disableTelemetryPatch = bytecodePatch(
             }
             val register = (instructions[allIndex] as OneRegisterInstruction).registerA
             replaceInstruction(allIndex, "sget-object v$register, $KTOR_LOG_LEVEL_NONE")
+        }
+
+        // 2.1 Lambda that force-enables Crashlytics collection on startup.
+        CrashlyticsForceEnableFingerprint.method.also {
+            it.disableCrashlyticsForceEnable(logger)
         }
 
         // 2.3 Firebase Performance remote-config fetch trigger. Without this stub every

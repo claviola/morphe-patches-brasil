@@ -71,8 +71,8 @@ private fun MutableMethod.returnSuccessResultEarly() {
 
 @Suppress("unused")
 val disableScreensaverPatch = bytecodePatch(
-    name = "Disable screensaver",
-    description = "Disables the in-app screensaver and its background content worker.",
+    name = "Desativar a proteção de tela",
+    description = "Desativa a proteção de tela do próprio Globoplay e a busca de conteúdo para ela.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)

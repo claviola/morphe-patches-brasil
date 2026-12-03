@@ -10,10 +10,10 @@ private val logger: Logger = Logger.getLogger("DisableLiveAdInsertionPatch")
 
 @Suppress("unused")
 val disableLiveAdInsertionPatch = bytecodePatch(
-    name = "Disable live ad insertion",
-    description = "Keeps live channels on the plain broadcast stream instead of a Google " +
-        "Dynamic Ad Insertion session, so no ads are substituted and no viewer identifiers " +
-        "go to Google for it. Commercials that are part of the broadcast itself remain.",
+    name = "Impedir anúncios inseridos ao vivo",
+    description = "Impede que anúncios personalizados sejam inseridos nos canais ao vivo. " +
+        "Os comerciais que fazem parte da transmissão de TV continuam aparecendo. " +
+        "Desative se algum canal ao vivo parar de funcionar.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)

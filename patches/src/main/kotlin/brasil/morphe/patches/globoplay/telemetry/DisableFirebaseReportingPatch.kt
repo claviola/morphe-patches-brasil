@@ -3,9 +3,8 @@ package brasil.morphe.patches.globoplay.telemetry
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import brasil.morphe.patches.shared.logResolved
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -49,7 +48,7 @@ private val PERMISSIONS_TO_REMOVE = setOf(
  * Adds Firebase opt-out meta-data and removes measurement components and
  * ad-id/ad-services permissions from the manifest.
  */
-private val disableFirebaseReportingManifestPatch = resourcePatch {
+internal val disableFirebaseReportingManifestPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { document ->
             val application = document.getElementsByTagName("application").item(0) as? Element
@@ -114,20 +113,13 @@ private val disableFirebaseReportingManifestPatch = resourcePatch {
     }
 }
 
-@Suppress("unused")
-val disableFirebaseReportingPatch = bytecodePatch(
-    name = "Disable Firebase reporting",
-    description = "Stops the app force-enabling Crashlytics collection and disables " +
-        "Firebase Analytics, Crashlytics and Performance reporting via manifest flags.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
-
-    dependsOn(disableFirebaseReportingManifestPatch)
-
-    execute {
-        // 2.1 Lambda that force-enables Crashlytics collection on startup.
-        CrashlyticsForceEnableFingerprint.method.also { method ->
+/**
+ * 2.1 Lambda that force-enables Crashlytics collection on startup. Runs inside
+ * "Bloquear rastreamento e relatórios de uso" since the Firebase patch folded into it.
+ */
+internal fun MutableMethod.disableCrashlyticsForceEnable(logger: Logger) {
+    val method = this
+    run {
             val instructions = method.implementation!!.instructions
 
             val keyIndex = instructions.indexOfFirst { instruction ->
@@ -172,4 +164,3 @@ val disableFirebaseReportingPatch = bytecodePatch(
             CrashlyticsForceEnableFingerprint.logResolved(logger, method)
         }
     }
-}

@@ -13,7 +13,72 @@ internal data class GloboAffiliate(
     val longitude: Double,
 )
 
-internal const val CUSTOM_REGION_VALUE = "custom"
+private val UPPERCASE_WORDS = setOf("TV", "EPTV", "NSC", "RBS", "RPC", "TEM")
+
+private val LOWERCASE_WORDS = setOf("DE", "DO", "DA", "DOS", "DAS", "E")
+
+/**
+ * Globo's names are upper case without accents; these are the accented
+ * title-case forms a user expects to read.
+ */
+private val ACCENTED_WORDS = mapOf(
+    "ALAGOAS" to "Alagoas",
+    "AMAZONICA" to "Amazônica",
+    "AMERICA" to "América",
+    "ANAPOLIS" to "Anápolis",
+    "ARAGUAINA" to "Araguaína",
+    "ARAXA" to "Araxá",
+    "BAGE" to "Bagé",
+    "BELEM" to "Belém",
+    "BRASILIA" to "Brasília",
+    "CHAPECO" to "Chapecó",
+    "CORUMBA" to "Corumbá",
+    "CRICIUMA" to "Criciúma",
+    "CUIABA" to "Cuiabá",
+    "FLORIANOPOLIS" to "Florianópolis",
+    "GOIANIA" to "Goiânia",
+    "HUMAITA" to "Humaitá",
+    "IGUACU" to "Iguaçu",
+    "INTEGRACAO" to "Integração",
+    "ITACOATIARA" to "Itacoatiara",
+    "JATAI" to "Jataí",
+    "JOSE" to "José",
+    "LUIS" to "Luís",
+    "LUZIANIA" to "Luziânia",
+    "MACAPA" to "Macapá",
+    "MARABA" to "Marabá",
+    "MARINGA" to "Maringá",
+    "PARAIBA" to "Paraíba",
+    "PARANA" to "Paraná",
+    "PARANAVAI" to "Paranavaí",
+    "PLANICIE" to "Planície",
+    "PORA" to "Porã",
+    "REDENCAO" to "Redenção",
+    "RIBEIRAO" to "Ribeirão",
+    "RONDONOPOLIS" to "Rondonópolis",
+    "RORAINOPOLIS" to "Rorainópolis",
+    "SAO" to "São",
+    "SERGIPE" to "Sergipe",
+    "SUBAE" to "Subaé",
+    "TANGARA" to "Tangará",
+    "TAPAJOS" to "Tapajós",
+    "TAUBATE" to "Taubaté",
+    "UBERLANDIA" to "Uberlândia",
+)
+
+private fun String.toAffiliateDisplayName(): String =
+    normalizeWhitespace()
+        .split(' ')
+        .joinToString(" ") { word ->
+            when {
+                word in UPPERCASE_WORDS -> word
+                word in LOWERCASE_WORDS -> word.lowercase()
+                else -> word.split('-').joinToString("-") { part ->
+                    ACCENTED_WORDS[part]
+                        ?: part.lowercase().replaceFirstChar(Char::uppercase)
+                }
+            }
+        }
 
 internal val GLOBO_AFFILIATES = listOf(
     GloboAffiliate("ACR", "REDE AMAZONICA RIO BRANCO", "AC", "REDE AMAZONICA", -9.9754, -67.8249),
@@ -37,7 +102,7 @@ internal val GLOBO_AFFILIATES = listOf(
     GloboAffiliate("CAC", "TV GAZETA SUL", "ES", "REDE GAZETA", -20.848, -41.112),
     GloboAffiliate("ES2", "TV GAZETA NORTE", "ES", "REDE GAZETA", -19.391, -40.072),
     GloboAffiliate("VIT", "TV GAZETA", "ES", "REDE GAZETA", -20.3155, -40.3128),
-    GloboAffiliate("GO1", "TV ANHANGUERA GOIANIA\r\nTV ANHANGUERA", "GO", "REDE ANHANGUERA", -16.6869, -49.2648),
+    GloboAffiliate("GO1", "TV ANHANGUERA GOIANIA", "GO", "REDE ANHANGUERA", -16.6869, -49.2648),
     GloboAffiliate("GO2", "TV ANHANGUERA ANAPOLIS", "GO", "REDE ANHANGUERA", -16.328, -48.953),
     GloboAffiliate("IBI", "TV ANHANGUERA ITUMBIARA", "GO", "REDE ANHANGUERA", -18.419, -49.215),
     GloboAffiliate("JAT", "TV ANHANGUERA JATAI", "GO", "REDE ANHANGUERA", -17.879, -51.714),
@@ -138,18 +203,18 @@ internal val GLOBO_AFFILIATES = listOf(
 private fun String.normalizeWhitespace() = replace(Regex("\\s+"), " ").trim()
 
 /**
- * Dropdown labels to patch-option values. Values are "latitude,longitude", except
- * for the first custom entry. linkedMapOf keeps the dropdown in affiliates.json order.
+ * Dropdown labels to patch-option values, "UF — Nome" ordered by state then
+ * name. Values are "latitude,longitude"; the field also accepts a typed pair.
+ * linkedMapOf keeps the dropdown in affiliates.json order.
  */
 internal val REGION_OPTION_VALUES: Map<String, String> = linkedMapOf<String, String>().apply {
-    GLOBO_AFFILIATES.forEach { affiliate ->
-        put(
-            "${affiliate.state} — ${affiliate.name.normalizeWhitespace()} (${affiliate.code})",
-            "${affiliate.latitude},${affiliate.longitude}",
-        )
-    }
-    // Last entry, so the dropdown opens on real affiliates and a default that works.
-    put("Custom coordinates", CUSTOM_REGION_VALUE)
+    GLOBO_AFFILIATES.sortedWith(compareBy({ it.state }, { it.name.normalizeWhitespace() }))
+        .forEach { affiliate ->
+            put(
+                "${affiliate.state} — ${affiliate.name.toAffiliateDisplayName()}",
+                "${affiliate.latitude},${affiliate.longitude}",
+            )
+        }
 }
 
 /**

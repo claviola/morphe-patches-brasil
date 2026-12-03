@@ -54,27 +54,13 @@ private fun Double.toSmaliWideLiteral(): String {
     }
 }
 
-private fun isValidLatitude(value: String?): Boolean =
-    value?.toDoubleOrNull()?.let { it in -90.0..90.0 } == true
-
-private fun isValidLongitude(value: String?): Boolean =
-    value?.toDoubleOrNull()?.let { it in -180.0..180.0 } == true
-
-private fun requireCoordinate(
-    option: Option<String>,
-    range: ClosedFloatingPointRange<Double>,
-): Double {
-    val value = option.value
-    val coordinate = value?.toDoubleOrNull()
-    if (coordinate == null || coordinate !in range) {
-        throw PatchException(
-            "Custom coordinates selected but ${option.title} is missing or invalid " +
-                "(value: $value). Open the options of the \"Set region\" patch and enter " +
-                "the custom latitude and longitude, or choose an affiliate instead of " +
-                "\"Custom coordinates\".",
-        )
-    }
-    return coordinate
+private fun isValidCoordinatePair(value: String): Boolean {
+    val parts = value.split(',')
+    if (parts.size != 2) return false
+    val latitude = parts[0].toDoubleOrNull()
+    val longitude = parts[1].toDoubleOrNull()
+    return latitude != null && latitude in -90.0..90.0 &&
+        longitude != null && longitude in -180.0..180.0
 }
 
 private fun parseRegionCoordinates(value: String, option: Option<String>): Pair<Double, Double> {
@@ -142,11 +128,9 @@ private fun MutableMethod.returnFixedPlayerLocation(latitude: Double, longitude:
 
 @Suppress("unused")
 val setRegionPatch = bytecodePatch(
-    name = "Set region",
-    description = "Overrides the coordinates used for Globo's regional affiliate lookup and for " +
-        "the video-session location. Choose one of the 117 known affiliates or custom coordinates. " +
-        "Confirmed on a device: the programme guide and the live regional stream both followed the " +
-        "injected coordinates (tested for two affiliates from one exit location).",
+    name = "Escolher região",
+    description = "Escolhe qual afiliada regional da Globo você recebe, com o canal local, " +
+        "as notícias e a programação dela, em vez da que a Globo escolheria pela sua conexão.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
@@ -155,43 +139,15 @@ val setRegionPatch = bytecodePatch(
         key = "region",
         default = DEFAULT_REGION_VALUE,
         values = REGION_OPTION_VALUES,
-        title = "Regional affiliate",
-        description = "Regional affiliate whose representative coordinates are injected, or custom coordinates.",
+        title = "Afiliada regional",
+        description = "Escolha uma afiliada da lista ou digite a localização como latitude,longitude.",
         required = true,
     ) {
-        it in REGION_OPTION_VALUES.values
-    }
-
-    val customLatitudeOption = stringOption(
-        key = "customLatitude",
-        title = "Custom latitude (only for custom coordinates)",
-        description = "Used only when the regional affiliate option is set to Custom coordinates; " +
-            "ignored otherwise. Latitude of the place whose affiliate you want, -90 to 90.",
-        required = false,
-    ) {
-        // Null means "not supplied"; execute() turns that into a validation error only
-        // when custom coordinates were selected. Non-null values must always be valid.
-        it == null || isValidLatitude(it)
-    }
-
-    val customLongitudeOption = stringOption(
-        key = "customLongitude",
-        title = "Custom longitude (only for custom coordinates)",
-        description = "Used only when the regional affiliate option is set to Custom coordinates; " +
-            "ignored otherwise. Longitude of the place whose affiliate you want, -180 to 180.",
-        required = false,
-    ) {
-        it == null || isValidLongitude(it)
+        it != null && (it in REGION_OPTION_VALUES.values || isValidCoordinatePair(it))
     }
 
     execute {
-        val regionValue = regionOption.value!!
-        val (latitude, longitude) = if (regionValue == CUSTOM_REGION_VALUE) {
-            requireCoordinate(customLatitudeOption, -90.0..90.0) to
-                requireCoordinate(customLongitudeOption, -180.0..180.0)
-        } else {
-            parseRegionCoordinates(regionValue, regionOption)
-        }
+        val (latitude, longitude) = parseRegionCoordinates(regionOption.value!!, regionOption)
 
         logger.info("Set region using latitude=$latitude longitude=$longitude")
 

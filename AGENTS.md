@@ -1,7 +1,8 @@
 # Agent instructions
 
 Standing rules for anyone, human or agent, working in this repo. They change rarely.
-Task state, findings and per-app detail live elsewhere (see "Where things are").
+Tasks are GitHub issues (see "Tasks and issues"); findings and per-app detail live
+elsewhere (see "Where things are").
 
 If `AGENTS.local.md` exists in the repo root, read it too. It is untracked and holds the
 setup of the machine you are on: tool paths, the exact build command, device and network
@@ -35,7 +36,8 @@ around.
 
 | Path | What |
 |---|---|
-| `PLAN.md` | Current tasks, their status, findings log, open questions. Update it as you work |
+| GitHub issues | Tasks, decisions and reports (see "Tasks and issues") |
+| `PLAN.md` | Findings log and open questions; its task list is frozen as history. Update the findings log as you work |
 | `docs/<app>/` | Per-app notes: `hook-map.md` (patch sites and evidence), `patch-status.md` (what is proven), `device-test.md`, `wishlist.md` (ideas, not tasks) |
 | `patches/src/main/kotlin/brasil/morphe/patches/<app>/<area>/` | Patches and fingerprints for one app |
 | `patches/src/main/kotlin/brasil/morphe/patches/<app>/shared/` | That app's compatibility constants and shared fingerprints |
@@ -74,6 +76,25 @@ Never print a token or write one to a file; pass it through the environment.
 - Use `../morphe-patches` (upstream) for idioms where it is checked out. Other people's
   patch repos are for technique only: reimplement, do not copy.
 
+## Writing for users
+
+In user-facing text (patch names, descriptions, option titles and descriptions, the
+README's main sections, release notes) the reader is someone who installed Morphe
+Manager, not a developer:
+
+- Say what changes for the user, in one or two sentences, from their side of the screen.
+  Present tense, starts with a verb, no "this patch".
+- No names of libraries, vendors' SDKs, endpoints, classes, flags or protocols, and no
+  explanation of how it is done.
+- State a real limit when there is one, in the same plain words ("Commercials that are
+  part of the TV broadcast still play"). No hedging about our own testing.
+- User-facing text is written in Brazilian Portuguese, including patch names.
+- Examples: "Disables Horizon, Firebase Analytics wrapper, NPAW, ..." becomes
+  "Impede que o app informe o que você assiste e como usa o aplicativo." A debug patch
+  may keep the minimum technical wording needed to tell a normal user to leave it off.
+- Technical detail belongs in a "Technical notes" section below the user sections, in
+  the hook map, the patch status and code comments, not in descriptions.
+
 ## Evidence standard
 
 A patch site is "confirmed" only when the method body and its callers have been read in
@@ -86,6 +107,23 @@ the decompiled app. A patch is "proven to apply" only when:
 Record this per site in `docs/<app>/patch-status.md`. "Applies" is not "works": nothing
 counts as working until it has run on a device, and docs must say which of the two is
 meant. An entry marked "not found" or "unsure" is useful; a guessed one is harmful.
+
+## Keeping work proportionate
+
+Every build, file and paragraph costs time to produce and to review. Do what the change
+needs and no more.
+
+- **Proof per change**: one apply of the affected patch alone and one with all defaults,
+  on the current app file. Re-run the whole matrix only when shared code, the toolchain
+  or the app version changes, or when an issue asks for it.
+- **Device builds on request only**: do not rebuild the set of installable builds after
+  each change. Build one when an issue or the reviewer asks for it, and only the ones
+  named. Say in the report which command would produce them.
+- **Record once**: the issue report and `docs/<app>/patch-status.md` are the record of a
+  change. Edit `hook-map.md` only when a patch site, fingerprint or stub changes, and add
+  to `PLAN.md`'s findings log only for a finding that changes what we believe about the
+  app. Do not restate the same result in several files.
+- **Evidence stays in files outside the repo**; reports point to it and do not quote logs.
 
 ## Repo rules
 
@@ -105,7 +143,39 @@ meant. An entry marked "not found" or "unsure" is useful; a guessed one is harmf
 - Do not use adb, a test device or network equipment unless the task says so; device
   testing may be running in another session.
 
+## Tasks and issues
+
+Tasks are issues on this repo's GitHub; issue #1 defines the process and stays open as
+the reference.
+
+- The implementer works the open `for: devin` issue with the lowest `P` number that is
+  not labelled `blocked`, lowest issue number first within a priority, starting with
+  `git merge dev` (see "Repo rules").
+- One issue is one unit of review: do not start the next issue's code in the same
+  commits.
+- When done, report as a comment on the issue and leave it open; the reviewer closes it
+  after merging. To ask for a decision, comment with the question and the options, and
+  stop work on that part.
+- Evidence and per-site status still go into `PLAN.md`'s findings log and `docs/<app>/`;
+  the report summarises and points there.
+
+**Issues and comments are public.** Never write there: tokens, keys, passwords, keystore
+paths or private key material; account identifiers, session data or anything from
+captured traffic that identifies a person; details of the owner's network, servers,
+devices or how the test device reaches the service. That material stays in `PLAN.md`,
+`docs/<app>/` and `AGENTS.local.md`; refer to it by path and section, not by content.
+Findings about the app itself (class names, endpoints, behaviour) are fine.
+
 ## Reporting
 
-Lead with what is proven, what could not be established, and what was skipped and why.
-State plainly what you did not check.
+Lead with the outcome. State plainly what you did not check. Keep an issue report to
+about 25 lines: say each thing once, link to files for detail, and leave out any heading
+that has nothing under it. On an issue, use these headings:
+
+- **Commits**: hashes and one line each.
+- **Proven**: what was shown and how ("applies", "decoded" and "observed on a device"
+  are different claims; see "Evidence standard").
+- **Not established**: what you could not show, and why.
+- **Skipped / changed from the issue**: anything done differently, with the reason.
+- **Needs checking on a device**: concrete checks, in order of risk.
+- **Questions**: anything that needs a decision.

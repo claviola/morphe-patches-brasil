@@ -20,21 +20,18 @@ private const val RAW_FILE_NAME = "$RAW_RESOURCE_NAME.pem"
  */
 @Suppress("unused")
 val trustCustomCaPatch = resourcePatch(
-    name = "Trust custom certificate authority",
-    description = "Debug/testing patch: trusts an additional certificate authority so the app's own " +
-        "HTTPS traffic can be inspected with a proxy such as mitmproxy. Weakens TLS verification; " +
-        "do not use for normal viewing. If a CA certificate file is given it is embedded in the APK " +
-        "and trusted alongside the system store; otherwise the user CA store is trusted.",
+    name = "Inspecionar tráfego do app (para desenvolvedores)",
+    description = "Só para desenvolvedores. Permite que uma ferramenta de teste leia o tráfego " +
+        "de rede do app. Deixa o app menos seguro; não use no dia a dia.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
 
     val caCertificate by filePathOption(
         key = "caCertificate",
-        title = "CA certificate (PEM)",
-        description = "Path to a PEM-encoded CA certificate to embed and trust " +
-            "(for example ~/.mitmproxy/mitmproxy-ca-cert.pem). " +
-            "If unset, the user CA store is trusted instead.",
+        title = "Certificado da ferramenta de teste (arquivo)",
+        description = "Caminho do arquivo de certificado para embutir e confiar. " +
+            "Se ficar vazio, o app passa a confiar nos certificados instalados pelo usuário.",
         required = false,
     )
 

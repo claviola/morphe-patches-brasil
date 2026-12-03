@@ -1,6 +1,6 @@
 package brasil.morphe.patches.globoplay.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -11,6 +11,7 @@ import brasil.morphe.patches.globoplay.shared.GetEnableFrameAdsFingerprint
 import brasil.morphe.patches.globoplay.shared.GetPauseAdEnabledFingerprint
 import brasil.morphe.patches.globoplay.shared.GetPauseAdsTakeoverEnabledFingerprint
 import brasil.morphe.patches.globoplay.shared.GetPauseAdsTakeoverLiveEnabledFingerprint
+import brasil.morphe.patches.globoplay.shared.IsWelcomeAdsTvEnabledFingerprint
 import brasil.morphe.patches.globoplay.shared.OkHttpDnsLookupFingerprint
 import brasil.morphe.patches.shared.hookOrLog
 import brasil.morphe.patches.shared.logResolved
@@ -52,10 +53,10 @@ private val removeMobileAdsInitProviderPatch = resourcePatch {
 
 @Suppress("unused")
 val hideAdsPatch = bytecodePatch(
-    name = "Hide ads",
-    description = "Disables preroll/midroll, pause, takeover, frame and binge ads, " +
-        "removes the Google Mobile Ads init provider " +
-        "and blocks the ad-configuration API (multicloud-ads-api.globo.com).",
+    name = "Remover anúncios",
+    description = "Remove os anúncios que o Globoplay mostra: antes e durante os vídeos, ao pausar " +
+        "e em banners e outros espaços de propaganda no app. Os comerciais que fazem parte " +
+        "da programação ao vivo continuam aparecendo.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
@@ -83,9 +84,15 @@ val hideAdsPatch = bytecodePatch(
         GetEnableFrameAdsFingerprint.hookOrLog(logger) { returnEarlyFalse() }
         GetEnableBingeAdsFingerprint.hookOrLog(logger) { returnEarlyFalse() }
 
+        // 5.1 Welcome-ads remote-config flag.
+        IsWelcomeAdsTvEnabledFingerprint.method.also {
+            it.returnEarlyFalse()
+            IsWelcomeAdsTvEnabledFingerprint.logResolved(logger, it)
+        }
+
         // 3.9 Ad-configuration API host (multicloud-ads-api.globo.com).
         OkHttpDnsLookupFingerprint.hookOrLog(logger) {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const-string v0, "multicloud-ads-api.globo.com"

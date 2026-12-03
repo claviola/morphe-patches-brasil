@@ -21,8 +21,6 @@ private const val ORIGINAL_PACKAGE = "com.globo.globotv"
 private const val CLONE_PACKAGE = "com.globo.globotv.mod"
 private const val ORIGINAL_PACKAGE_PREFIX = "$ORIGINAL_PACKAGE."
 private const val CLONE_PACKAGE_PREFIX = "$CLONE_PACKAGE."
-private const val CLONE_LABEL = "Globoplay Mod"
-private const val LABEL_STRING_NAME = "globoplay_application_name"
 private const val SEARCH_AUTHORITY_STRING_NAME = "globoplay_global_search_authority"
 
 /**
@@ -89,8 +87,8 @@ private fun rewritePackageLiteral(fingerprint: Fingerprint, method: MutableMetho
 }
 
 /**
- * Renames the package in the manifest, rewrites app-defined permissions,
- * provider authorities and the launcher label.
+ * Renames the package in the manifest and rewrites app-defined permissions and
+ * provider authorities. The app label is left as shipped.
  */
 private val cloneGloboplayResourcePatch = resourcePatch {
     execute {
@@ -190,41 +188,33 @@ private val cloneGloboplayResourcePatch = resourcePatch {
             }
         }
 
-        // Launcher label: globoplay_application_name is referenced only by the
-        // manifest application label (verified: no smali or other resource
-        // references), so rewriting the string is safe. In 2.358.0 no translated
-        // values-*/strings.xml overrides it.
+        // The app label (@string/globoplay_application_name) is left as shipped,
+        // so the clone keeps the stock name in every locale and differs from
+        // stock only in its package name.
         document("res/values/strings.xml").use { document ->
             val strings = document.getElementsByTagName("string")
-            var rewritten = false
+            var found = false
             for (i in 0 until strings.length) {
                 val element = strings.item(i) as Element
-                when (element.getAttribute("name")) {
-                    LABEL_STRING_NAME -> {
-                        element.textContent = CLONE_LABEL
-                        rewritten = true
-                        logger.info("Rewrote @$LABEL_STRING_NAME to \"$CLONE_LABEL\"")
-                    }
-
-                    SEARCH_AUTHORITY_STRING_NAME -> {
-                        // Holds com.globo.globotv.search.googleplaytv, referenced by
-                        // res/xml/searchable.xml; must follow the provider rename.
-                        val value = element.textContent
-                        if (value.startsWith(ORIGINAL_PACKAGE_PREFIX)) {
-                            element.textContent =
-                                value.replaceFirst(ORIGINAL_PACKAGE_PREFIX, CLONE_PACKAGE_PREFIX)
-                            logger.info("Rewrote @$SEARCH_AUTHORITY_STRING_NAME to \"${element.textContent}\"")
-                        } else {
-                            logger.warning(
-                                "@$SEARCH_AUTHORITY_STRING_NAME does not start with" +
-                                    " $ORIGINAL_PACKAGE_PREFIX: \"$value\"",
-                            )
-                        }
+                if (element.getAttribute("name") == SEARCH_AUTHORITY_STRING_NAME) {
+                    found = true
+                    // Holds com.globo.globotv.search.googleplaytv, referenced by
+                    // res/xml/searchable.xml; must follow the provider rename.
+                    val value = element.textContent
+                    if (value.startsWith(ORIGINAL_PACKAGE_PREFIX)) {
+                        element.textContent =
+                            value.replaceFirst(ORIGINAL_PACKAGE_PREFIX, CLONE_PACKAGE_PREFIX)
+                        logger.info("Rewrote @$SEARCH_AUTHORITY_STRING_NAME to \"${element.textContent}\"")
+                    } else {
+                        logger.warning(
+                            "@$SEARCH_AUTHORITY_STRING_NAME does not start with" +
+                                " $ORIGINAL_PACKAGE_PREFIX: \"$value\"",
+                        )
                     }
                 }
             }
-            if (!rewritten) {
-                throw PatchException("@$LABEL_STRING_NAME not found in res/values/strings.xml")
+            if (!found) {
+                logger.warning("@$SEARCH_AUTHORITY_STRING_NAME not found in res/values/strings.xml")
             }
         }
     }
@@ -232,12 +222,10 @@ private val cloneGloboplayResourcePatch = resourcePatch {
 
 @Suppress("unused")
 val cloneGloboplayPatch = bytecodePatch(
-    name = "Clone Globoplay",
-    description = "Renames the package to com.globo.globotv.mod and the launcher label to " +
-        "\"Globoplay Mod\" so the patched app installs alongside the stock app with its own " +
-        "data and login. Expected limits: Google sign-in, Play Billing, Firebase (including " +
-        "Remote Config) and Play Integrity are keyed to the original package name and " +
-        "signature and may not work in the clone.",
+    name = "Instalar uma cópia do Globoplay",
+    description = "Instala o app modificado como um aplicativo separado, ao lado do oficial, " +
+        "com dados e login próprios. O nome continua \"Globoplay\". O login com Google, " +
+        "as compras e outros serviços do Google podem não funcionar na cópia.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
