@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-03)
+
+### ✨ New Features
+
+* Portuguese patch names and texts, TV form factor and signature check, merged ads and analytics patches, single region field ([ca104ea](https://github.com/claviola/morphe-patches-brasil/commit/ca104ea1582c12c0c8b46946bda436797c699f55))
+
 ## 1.0.0-dev.1 (2026-11-25)
 
 ### ✨ New Features
