@@ -1,3 +1,9 @@
+## [1.0.0-dev.5](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-04)
+
+### ✨ New Features
+
+* Add player developer options for Globoplay TV and phone ([7b69dd0](https://github.com/claviola/morphe-patches-brasil/commit/7b69dd0c57844cd74b22b670cfd257191be0588b))
+
 ## [1.0.0-dev.4](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-04)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.4",
+  "version": "1.0.0-dev.5",
   "patches": [
     {
       "name": "Bloquear marketing por push e mensagens no app",
@@ -318,6 +318,35 @@
       ]
     },
     {
+      "name": "Estatísticas do player (para desenvolvedores)",
+      "description": "Mostra sempre o painel de estatísticas e o indicador de latência durante a reprodução. Não há botão para desligar dentro do app. Desativado por padrão.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Impedir anúncios inseridos ao vivo",
       "description": "Impede que anúncios personalizados sejam inseridos nos canais ao vivo. Os comerciais que fazem parte da transmissão de TV continuam aparecendo. Na cópia para celular, mantenha ativado para os canais ao vivo tocarem. Desative se algum canal ao vivo parar de funcionar.",
       "default": true,
@@ -485,6 +514,42 @@
           "targets": [
             {
               "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Menu secreto de depuração do player (para desenvolvedores)",
+      "description": "Desativa a trava que esconde o menu de depuração do player. Com o patch, sequências de botões do controle remoto inspiradas no código Konami abrem o menu durante a reprodução. Desativado por padrão.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2.358.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.359.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
