@@ -32,4 +32,27 @@ internal object Constants {
             AppTarget(version = "2.359.0", isExperimental = true),
         ),
     )
+
+    /**
+     * Globoplay for phones and tablets (mobile build of com.globo.globotv).
+     *
+     * Same package and signing certificate as the TV build; `formFactor`
+     * separates the entries. The manifest declares no leanback requirement, so
+     * Manager shows this entry for phone files only.
+     *
+     * The 4-arch and 1-arch APKMirror bundles resolve the same fingerprint set,
+     * so one entry covers both.
+     */
+    val COMPATIBILITY_GLOBOPLAY_MOBILE = Compatibility(
+        name = "Globoplay",
+        packageName = "com.globo.globotv",
+        formFactor = FormFactor.MOBILE,
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xF40034,
+        signatures = setOf("b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"),
+        targets = listOf(
+            // Decoded-method re-check only; not yet run on a device.
+            AppTarget(version = "3.567.0", isExperimental = true),
+        ),
+    )
 }

@@ -3,6 +3,7 @@ package brasil.morphe.patches.globoplay.network
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.resourcePatch
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import java.io.File
 import java.util.logging.Logger
@@ -26,6 +27,7 @@ val trustCustomCaPatch = resourcePatch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     val caCertificate by filePathOption(
         key = "caCertificate",

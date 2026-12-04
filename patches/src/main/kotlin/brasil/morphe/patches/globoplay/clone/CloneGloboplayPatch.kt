@@ -6,6 +6,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.shared.logResolved
 import com.android.tools.smali.dexlib2.Opcode
@@ -31,6 +32,20 @@ private const val SEARCH_AUTHORITY_STRING_NAME = "globoplay_global_search_author
  */
 object MainProcessCheckFingerprint : Fingerprint(
     definingClass = "Lcom/globo/globotv/AndroidTvApplication;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf(),
+    strings = listOf(ORIGINAL_PACKAGE),
+)
+
+/**
+ * Same gate on the phone app: `MobileApplication.onCreate` passes the hardcoded
+ * package name to the same process-name comparison. The phone file has no
+ * `AndroidTvApplication`, so the two fingerprints are alternatives; exactly one
+ * resolves per file.
+ */
+object MainProcessCheckMobileFingerprint : Fingerprint(
+    definingClass = "Lcom/globo/globotv/MobileApplication;",
     name = "onCreate",
     returnType = "V",
     parameters = listOf(),
@@ -224,21 +239,38 @@ private val cloneGloboplayResourcePatch = resourcePatch {
 val cloneGloboplayPatch = bytecodePatch(
     name = "Instalar uma cópia do Globoplay",
     description = "Instala o app modificado como um aplicativo separado, ao lado do oficial, " +
-        "com dados e login próprios. O nome continua \"Globoplay\". O login com Google, " +
-        "as compras e outros serviços do Google podem não funcionar na cópia.",
+        "com dados e login próprios. O nome continua \"Globoplay\". Na cópia não " +
+        "funcionam os serviços do Google que conferem o pacote e a assinatura do app: " +
+        "login com Google, compras pelo Google Play e Google Cast. Na TV, o login com " +
+        "conta Globo e a reprodução funcionam. No celular, os canais ao vivo só tocam " +
+        "na cópia com \"Impedir anúncios inseridos ao vivo\" ativado.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     dependsOn(cloneGloboplayResourcePatch)
 
     execute {
-        // 1a. Main-process gate in AndroidTvApplication.onCreate: without this the
-        // whole SDK initialisation is skipped in the clone.
-        rewritePackageLiteral(MainProcessCheckFingerprint, MainProcessCheckFingerprint.method)
+        // 1a. Main-process gate: AndroidTvApplication on TV, MobileApplication on
+        // the phone file. Without this the whole SDK initialisation is skipped
+        // in the clone.
+        val processChecks = listOf(
+            MainProcessCheckFingerprint to MainProcessCheckFingerprint.methodOrNull,
+            MainProcessCheckMobileFingerprint to MainProcessCheckMobileFingerprint.methodOrNull,
+        ).filter { it.second != null }
+        if (processChecks.isEmpty()) {
+            throw PatchException(
+                "Main-process check not found in AndroidTvApplication or MobileApplication",
+            )
+        }
+        processChecks.forEach { (fingerprint, method) -> rewritePackageLiteral(fingerprint, method!!) }
 
-        // 1c. Amazon Fire TV sign-in/play intent target package.
-        rewritePackageLiteral(FireTvCapabilityPackageFingerprint, FireTvCapabilityPackageFingerprint.method)
+        // 1c. Amazon Fire TV sign-in/play intent target package. TV-only: the
+        // phone file has no FireTvCapability, so a missing match is fine.
+        FireTvCapabilityPackageFingerprint.methodOrNull?.let {
+            rewritePackageLiteral(FireTvCapabilityPackageFingerprint, it)
+        }
 
         // Deliberately NOT rewritten (see the clone hook-map section):
         // - AuthenticationManagerTv$a: the identical literal is the GloboID appId,

@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.shared.logResolved
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -134,6 +135,7 @@ val setRegionPatch = bytecodePatch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     val regionOption = stringOption(
         key = "region",

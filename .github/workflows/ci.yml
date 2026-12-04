@@ -28,6 +28,7 @@ jobs:
         run: |
           source tools/env.sh
           "$JAVA_HOME/bin/java" -jar "$MORPHE_CLI_JAR" list-patches \
+              --with-packages \
               --patches patches/build/libs/patches-*.mpp > /tmp/patches.txt
           python3 - <<'PY'
           listing = open("/tmp/patches.txt").read()

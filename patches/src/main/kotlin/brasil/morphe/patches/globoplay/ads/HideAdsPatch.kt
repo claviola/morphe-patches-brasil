@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.smali.ExternalLabel
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.globoplay.shared.GetEnableBingeAdsFingerprint
 import brasil.morphe.patches.globoplay.shared.GetEnableFrameAdsFingerprint
@@ -60,6 +61,7 @@ val hideAdsPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     dependsOn(removeMobileAdsInitProviderPatch)
 

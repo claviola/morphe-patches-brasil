@@ -9,6 +9,7 @@ import brasil.morphe.patches.shared.logResolved
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -140,7 +141,19 @@ internal fun MutableMethod.disableCrashlyticsForceEnable(logger: Logger) {
                 throw PatchException("Boolean.TRUE sget-object before \"$CRASHLYTICS_KEY\" not found")
             }
             val trueRegister = (instructions[trueIndex] as OneRegisterInstruction).registerA
-            method.replaceInstruction(trueIndex, "sget-object v$trueRegister, $BOOLEAN_FALSE_FIELD")
+
+            // Write false into the settings object's field, then restore TRUE so
+            // later uses of the same register keep the stock value. On the phone
+            // build the compiler reuses this register for unrelated code (e.g.
+            // the Urban Airship inProduction flag); clobbering it there crashes
+            // the app at startup.
+            val storeIndex = instructions.subList(trueIndex + 1, keyIndex).indexOfFirst { instruction ->
+                instruction.opcode == Opcode.IPUT_OBJECT &&
+                    (instruction as? TwoRegisterInstruction)?.registerA == trueRegister
+            }.takeIf { it >= 0 }?.let { trueIndex + 1 + it }
+                ?: throw PatchException("iput-object consuming Boolean.TRUE before \"$CRASHLYTICS_KEY\" not found")
+            method.addInstructions(storeIndex, "sget-object v$trueRegister, $BOOLEAN_FALSE_FIELD")
+            method.addInstructions(storeIndex + 2, "sget-object v$trueRegister, $BOOLEAN_TRUE_FIELD")
 
             // Write false to the preference, then restore the register to true
             // for the later use that requires the original value.

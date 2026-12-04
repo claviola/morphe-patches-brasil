@@ -1,6 +1,7 @@
 package brasil.morphe.patches.globoplay.layout
 
 import app.morphe.patcher.patch.bytecodePatch
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.globoplay.shared.IsPanelPollEnabledFingerprint
 import brasil.morphe.patches.shared.logResolved
@@ -16,6 +17,7 @@ val hidePollsPatch = bytecodePatch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     execute {
         // 7.1 Poll panel remote-config flag.

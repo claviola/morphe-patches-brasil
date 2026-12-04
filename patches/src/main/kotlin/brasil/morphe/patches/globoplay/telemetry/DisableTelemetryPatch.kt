@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.globoplay.shared.IsAppAnalyticsEnabledFingerprint
 import brasil.morphe.patches.globoplay.shared.OkHttpDnsLookupFingerprint
@@ -64,6 +65,7 @@ val disableTelemetryPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_TV)
+    compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
     dependsOn(disableFirebaseReportingManifestPatch)
 
