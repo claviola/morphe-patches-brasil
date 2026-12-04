@@ -1,7 +1,36 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.3",
+  "version": "1.0.0-dev.4",
   "patches": [
+    {
+      "name": "Bloquear marketing por push e mensagens no app",
+      "description": "Bloqueia notificações e mensagens promocionais da Globo dentro do app. O app deixa de receber notificações por push, incluindo as que não são de marketing.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Bloquear rastreamento e relatórios de uso",
       "description": "Impede que o app informe o que você assiste, como você usa o aplicativo e quando ele apresenta falhas.",
@@ -28,6 +57,26 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -110,6 +159,26 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -250,7 +319,7 @@
     },
     {
       "name": "Impedir anúncios inseridos ao vivo",
-      "description": "Impede que anúncios personalizados sejam inseridos nos canais ao vivo. Os comerciais que fazem parte da transmissão de TV continuam aparecendo. Desative se algum canal ao vivo parar de funcionar.",
+      "description": "Impede que anúncios personalizados sejam inseridos nos canais ao vivo. Os comerciais que fazem parte da transmissão de TV continuam aparecendo. Na cópia para celular, mantenha ativado para os canais ao vivo tocarem. Desative se algum canal ao vivo parar de funcionar.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -274,6 +343,26 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -316,6 +405,26 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": [
@@ -332,7 +441,7 @@
     },
     {
       "name": "Instalar uma cópia do Globoplay",
-      "description": "Instala o app modificado como um aplicativo separado, ao lado do oficial, com dados e login próprios. O nome continua \"Globoplay\". O login com Google, as compras e outros serviços do Google podem não funcionar na cópia.",
+      "description": "Instala o app modificado como um aplicativo separado, ao lado do oficial, com dados e login próprios. O nome continua \"Globoplay\". Na cópia não funcionam os serviços do Google que conferem o pacote e a assinatura do app: login com Google, compras pelo Google Play e Google Cast. Na TV, o login com conta Globo e a reprodução funcionam. No celular, os canais ao vivo só tocam na cópia com \"Impedir anúncios inseridos ao vivo\" ativado.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -356,6 +465,26 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -398,6 +527,26 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -434,6 +583,26 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -464,6 +633,26 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.globo.globotv",
+          "name": "Globoplay",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#F40034",
+          "signatures": [
+            "b956b1481632b9d252b514e1a69bd4846f7eeaf7393d595560ada46b606adfe7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.567.0",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,

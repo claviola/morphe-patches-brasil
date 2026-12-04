@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-04)
+
+### ✨ New Features
+
+* Add phone support for Globoplay (copy, shared patches, marketing push block) ([39e4426](https://github.com/claviola/morphe-patches-brasil/commit/39e442693eefecb9faef1610647bc68689889c64))
+
 ## [1.0.0-dev.3](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-03)
 
 ### ✨ New Features
