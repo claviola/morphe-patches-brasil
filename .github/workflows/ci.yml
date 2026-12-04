@@ -1,0 +1,49 @@
+name: CI
+
+# Build the patch bundle and sanity-check its metadata on every push and pull
+# request. No app file is used or needed; release.yml handles releases.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pinned tools (JDK, Android SDK, Morphe CLI)
+        run: tools/bootstrap.sh
+
+      - name: Build the bundle
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source tools/env.sh
+          ./gradlew buildAndroid
+
+      - name: List patches from the built bundle and check its metadata
+        run: |
+          source tools/env.sh
+          "$JAVA_HOME/bin/java" -jar "$MORPHE_CLI_JAR" list-patches \
+              --patches patches/build/libs/patches-*.mpp > /tmp/patches.txt
+          python3 - <<'PY'
+          listing = open("/tmp/patches.txt").read()
+          expected = [
+              "Remover anúncios",
+              "Bloquear rastreamento e relatórios de uso",
+              "Impedir anúncios inseridos ao vivo",
+              "Ocultar vitrines de produtos",
+              "Ocultar enquetes",
+              "Desativar a proteção de tela",
+              "Instalar uma cópia do Globoplay",
+              "Escolher região",
+              "Inspecionar tráfego do app (para desenvolvedores)",
+          ]
+          missing = [n for n in expected if n not in listing]
+          assert not missing, f"patches missing from bundle: {missing}"
+          assert "com.globo.globotv" in listing, "Globoplay package not listed"
+          print(f"built bundle OK: {len(expected)} patches listed")
+          PY

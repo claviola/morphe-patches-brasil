@@ -1,0 +1,18 @@
+# Expected evidence in the decoded all-defaults output, one check per line:
+#   LABEL | file glob relative to decoded/ (** allowed) | python regex (re.S; ! = must NOT match)
+# Patterns must not use obfuscated class or method names; anchor on unobfuscated
+# types, stable strings or manifest keys so the file holds across app versions.
+# No '|' characters inside the regex field.
+dai-stub | **/VideoInfo$Resource.smali | \.method[^\n]*getHasDai\(\)Z\s*\.locals 0\s*const/4 p0, 0x0\s*return p0
+ad-manager-stub | **/ad/AdManager.smali | const/4 \w+, 0x0\s*return \w+.+\n(?:.*\n)*?.*iget-object \w+, \w+, Lcom/globo/globotv/ad/AdManager;->
+ad-tag-null | ** | \.method[^\n]*\(Lcom/globo/video/player/internal/\w+;Lio/clappr/player/base/Options;\)Ljava/lang/String;\s*\.locals \d+\s*const/4 \w+, 0x0\s*return-object \w+
+plugin-filter | **/plugin/Loader.smali | PlayerPluginFilter;->shouldBlock
+host-blocklist | ** | HostBlocklist;->checkHost
+multicloud-dns-stub | ** | "multicloud-ads-api\.globo\.com"
+ab-logger-off | **/KtorHttpClientKt*.smali | LogLevel;->NONE
+crashlytics-off | ** | firebase_crashlytics_collection_enabled.{0,1200}const/4 \w+, 0x0.{0,200}invoke-interface \{[^}]*\}, Landroid/content/SharedPreferences\$Editor;->putBoolean
+welcome-ads-flag | **/ConfigurationRemoteConfig.smali | \.method[^\n]*isWelcomeAdsTvEnabled\(\)Z\s*\.locals 0\s*const/4 \w+, 0x0
+pause-ad-flag | **/ConfigurationRemoteConfig.smali | \.method[^\n]*getPauseAdEnabled\(\)Z\s*\.locals 0\s*const/4 \w+, 0x0
+manifest-firebase-analytics-off | AndroidManifest.xml | firebase_analytics_collection_deactivated.{0,200}true
+manifest-firebase-crashlytics-off | AndroidManifest.xml | firebase_crashlytics_collection_enabled.{0,200}false
+manifest-no-mobileads-provider | AndroidManifest.xml | !MobileAdsInitProvider
