@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T11:51:18",
-  "description": "## [1.0.0-dev.5](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-04)\n\n### ✨ New Features\n\n* Add player developer options for Globoplay TV and phone ([7b69dd0](https://github.com/claviola/morphe-patches-brasil/commit/7b69dd0c57844cd74b22b670cfd257191be0588b))",
-  "download_url": "https://github.com/claviola/morphe-patches-brasil/releases/download/v1.0.0-dev.5/patches-1.0.0-dev.5.mpp",
+  "created_at": "2026-12-04T16:41:58",
+  "description": "## [1.0.0-dev.6](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-04)\n\n### ✨ New Features\n\n* Choose which player stats overlay shows on the Globoplay phone ([4709e9b](https://github.com/claviola/morphe-patches-brasil/commit/4709e9b6ce024e5626071914478f0f366037f3ca))",
+  "download_url": "https://github.com/claviola/morphe-patches-brasil/releases/download/v1.0.0-dev.6/patches-1.0.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.5"
+  "version": "1.0.0-dev.6"
 }
