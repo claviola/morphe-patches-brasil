@@ -20,17 +20,23 @@ patches template. Globoplay (Android TV) is the first app; more will follow.
 
 ## Scope limits (every app)
 
-Patches remove telemetry, ads and features unrelated to what the app is for. They do not
-grant access the user's account does not have. Do not implement, and stop and report if a
-task appears to need:
+Patches remove telemetry, ads and features unrelated to what the app is for. They may
+neutralise tamper or app-integrity protection whose only effect is to stop a modified
+build from running on the user's own device (Pairip, local Play Integrity enforcement,
+self-signature checks): removing it grants no access the account lacks, it only lets the
+other patches run. They do not grant access the user's account does not have. Do not
+implement, and stop and report if a task appears to need:
 
 - unlocking paid content, quality tiers or subscriptions;
-- bypassing DRM or its licence handling;
-- defeating account-sharing, household or integrity checks (Play Integrity and similar);
-- spoofing the original package or signature to sign-in, billing or integrity services.
+- bypassing DRM or its licence handling for the media streams;
+- defeating account-sharing or household checks;
+- spoofing the original package or signature to sign-in or billing services, or forging
+  an integrity/attestation token to a server that verifies it remotely (neutralising the
+  check locally so the app does not quit is in scope; faking a valid result to a remote
+  service is not).
 
-If a server refuses something, that is a finding to record, not an obstacle to work
-around.
+If a server refuses something on the account's own entitlement, that is a finding to
+record, not an obstacle to work around.
 
 ## Where things are
 

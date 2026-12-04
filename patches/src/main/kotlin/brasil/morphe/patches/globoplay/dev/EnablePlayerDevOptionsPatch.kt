@@ -1,9 +1,11 @@
 package brasil.morphe.patches.globoplay.dev
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.stringOption
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_MOBILE
 import brasil.morphe.patches.globoplay.shared.Constants.COMPATIBILITY_GLOBOPLAY_TV
 import brasil.morphe.patches.shared.logResolved
@@ -101,15 +103,32 @@ val enablePlayerDebugMenuPatch = bytecodePatch(
 @Suppress("unused")
 val showPlayerStatsOverlayPatch = bytecodePatch(
     name = "Estatísticas do player (para desenvolvedores)",
-    description = "Mostra sempre o painel de estatísticas e o indicador de " +
+    description = "Mostra o painel de estatísticas e/ou o indicador de " +
         "latência durante a reprodução. Não há botão para desligar dentro " +
         "do app. Desativado por padrão.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GLOBOPLAY_MOBILE)
 
+    val overlayOption = stringOption(
+        key = "overlay",
+        default = "both",
+        values = mapOf(
+            "Painel de estatísticas" to "stats",
+            "Indicador de latência" to "latency",
+            "Os dois" to "both",
+        ),
+        title = "O que mostrar",
+        description = "Escolha o que aparece durante a reprodução: o painel " +
+            "de estatísticas, o indicador de latência ou os dois.",
+        required = true,
+    ) { it in setOf("stats", "latency", "both") }
+
     execute {
-        listOf(NerdStatsEnabledFingerprint, LatencyPluginEnabledFingerprint).forEach { fingerprint ->
+        val fingerprints = mutableListOf<Fingerprint>()
+        if (overlayOption.value != "latency") fingerprints += NerdStatsEnabledFingerprint
+        if (overlayOption.value != "stats") fingerprints += LatencyPluginEnabledFingerprint
+        fingerprints.forEach { fingerprint ->
             val method = fingerprint.method
             method.addInstructions(
                 0,
