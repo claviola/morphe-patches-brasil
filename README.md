@@ -52,7 +52,7 @@ https://github.com/claviola/morphe-patches-brasil
 ## 🩹 Lista de patches
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.5](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**20 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.6](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**20 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

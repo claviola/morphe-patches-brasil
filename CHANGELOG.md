@@ -1,3 +1,9 @@
+## [1.0.0-dev.6](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-04)
+
+### ✨ New Features
+
+* Choose which player stats overlay shows on the Globoplay phone ([4709e9b](https://github.com/claviola/morphe-patches-brasil/commit/4709e9b6ce024e5626071914478f0f366037f3ca))
+
 ## [1.0.0-dev.5](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-04)
 
 ### ✨ New Features

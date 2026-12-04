@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.5",
+  "version": "1.0.0-dev.6",
   "patches": [
     {
       "name": "Bloquear marketing por push e mensagens no app",
@@ -319,7 +319,7 @@
     },
     {
       "name": "Estatísticas do player (para desenvolvedores)",
-      "description": "Mostra sempre o painel de estatísticas e o indicador de latência durante a reprodução. Não há botão para desligar dentro do app. Desativado por padrão.",
+      "description": "Mostra o painel de estatísticas e/ou o indicador de latência durante a reprodução. Não há botão para desligar dentro do app. Desativado por padrão.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -344,7 +344,21 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "overlay",
+          "title": "O que mostrar",
+          "description": "Escolha o que aparece durante a reprodução: o painel de estatísticas, o indicador de latência ou os dois.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "both",
+          "values": {
+            "Painel de estatísticas": "stats",
+            "Indicador de latência": "latency",
+            "Os dois": "both"
+          }
+        }
+      ]
     },
     {
       "name": "Impedir anúncios inseridos ao vivo",
