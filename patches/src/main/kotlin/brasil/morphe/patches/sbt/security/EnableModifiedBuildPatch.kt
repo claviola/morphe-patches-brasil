@@ -147,10 +147,9 @@ private const val DESCRIPTION_SUFFIX =
     "Não altera conteúdo, login nem streams; só permite que o app modificado execute."
 
 /**
- * Enabling patch for the TV build. The stock app ships com.pairip classes
- * plus libpairipcore.so; both checks above run before the application starts
- * and are fully client-side — no integrity token reaches SBT's backend, so
- * neutralising them locally is enough for a re-signed build to run.
+ * Enabling patch for the TV build. Neutralises Pairip's local signature and
+ * license checks, startup launcher, and native VM runner so libpairipcore.so
+ * is never loaded and does not fault on modified builds.
  */
 @Suppress("unused")
 val enableModifiedBuildTvPatch = bytecodePatch(
@@ -161,10 +160,19 @@ val enableModifiedBuildTvPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_SBT_TV)
 
     execute {
-        listOf(PairipSignatureCheckFingerprint, PairipLicenseCheckFingerprint).forEach { fingerprint ->
+        listOf(
+            PairipSignatureCheckFingerprint,
+            PairipLicenseCheckFingerprint,
+            PairipStartupLauncherFingerprint,
+            PairipVmRunnerClinitFingerprint,
+        ).forEach { fingerprint ->
             val method = fingerprint.method
             method.returnEarlyVoid()
             fingerprint.logResolved(logger, method)
+        }
+        PairipVmRunnerInvokeFingerprint.method.also {
+            it.returnEarlyNull()
+            PairipVmRunnerInvokeFingerprint.logResolved(logger, it)
         }
     }
 }

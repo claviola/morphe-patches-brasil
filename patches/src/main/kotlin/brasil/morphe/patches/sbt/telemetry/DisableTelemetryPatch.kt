@@ -20,9 +20,9 @@ private val logger: Logger = Logger.getLogger("DisableTelemetryPatch")
 
 /**
  * Firebase components that exist only to collect telemetry. Kept on purpose:
- * remoteconfig (product feature flags), auth (login), messaging (push),
- * installations/common/datatransport (shared Firebase plumbing other
- * components need).
+ * remoteconfig (product feature flags), abt (required by remoteconfig),
+ * auth (login), messaging (push), installations/common/datatransport
+ * (shared Firebase plumbing other components need).
  */
 private val FIREBASE_REGISTRARS_TO_REMOVE = setOf(
     "com.google.firebase.components:com.google.firebase.crashlytics.ktx.FirebaseCrashlyticsKtxRegistrar",
@@ -34,7 +34,6 @@ private val FIREBASE_REGISTRARS_TO_REMOVE = setOf(
     "com.google.firebase.components:com.google.firebase.perf.FirebasePerfKtxRegistrar",
     "com.google.firebase.components:com.google.firebase.perf.FirebasePerfRegistrar",
     "com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar",
-    "com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar",
 )
 
 private val COMPONENTS_TO_REMOVE = setOf(
