@@ -24,8 +24,12 @@ Patches remove telemetry, ads and features unrelated to what the app is for. The
 neutralise tamper or app-integrity protection whose only effect is to stop a modified
 build from running on the user's own device (Pairip, local Play Integrity enforcement,
 self-signature checks): removing it grants no access the account lacks, it only lets the
-other patches run. They do not grant access the user's account does not have. Do not
-implement, and stop and report if a task appears to need:
+other patches run. Where such protection virtualises or encrypts the app's own code
+(e.g. Pairip's VM) so a modified build cannot start, restoring that code is in scope for
+the same reason — including by generating restore data from a capture of the user's own
+copy and embedding it in the bundle (the restore DEX and the generated restore tables).
+They do not grant access the user's account does not have. Do not implement, and stop and
+report if a task appears to need:
 
 - unlocking paid content, quality tiers or subscriptions;
 - bypassing DRM or its licence handling for the media streams;
@@ -143,8 +147,10 @@ needs and no more.
 - Do not hand-edit generated files: `patches-list.json`, `patches-bundle.json`,
   `PATCHES.md`, `CHANGELOG.md`. Do not write release scripts or change workflows;
   `release.yml` handles releases.
-- Never commit APK files, decompiled app code, patcher outputs or captures. Keep them
-  outside the repo.
+- Never commit APK files, raw decompiled app code, patcher outputs or traffic captures.
+  Keep them outside the repo. Exception: restore data needed to let a modified build run
+  (a capture-derived restore DEX and the generated restore tables, per "Scope limits")
+  is committed and ships in the bundle; keep it to what the startup restore needs.
 - Do not push or open pull requests unless the user asks.
 - Do not use adb, a test device or network equipment unless the task says so; device
   testing may be running in another session.
