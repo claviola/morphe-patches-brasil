@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T17:51:19",
-  "description": "## [1.0.0-dev.7](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)\n\n### ✨ New Features\n\n* SBT+ support (Pairip startup restore, telemetry, pause-ad, push and P2P patches) ([1c7542a](https://github.com/claviola/morphe-patches-brasil/commit/1c7542a3c24365e6b4943fe83023a8e36261d26e))",
-  "download_url": "https://github.com/claviola/morphe-patches-brasil/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
+  "created_at": "2026-12-07T19:10:09",
+  "description": "## [1.0.0-dev.8](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)\n\n### 🐛 Bug Fixes\n\n* SBT+ phone launch crash (keep Firebase ABT) and TV native-VM neutralisation ([f5d7860](https://github.com/claviola/morphe-patches-brasil/commit/f5d7860286121b309c14078a8c89a5475a505cda))",
+  "download_url": "https://github.com/claviola/morphe-patches-brasil/releases/download/v1.0.0-dev.8/patches-1.0.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.7"
+  "version": "1.0.0-dev.8"
 }
