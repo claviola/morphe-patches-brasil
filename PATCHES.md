@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.6** (`dev`) · **20 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.7** (`dev`) · **28 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -39,5 +39,31 @@
 | **Ocultar enquetes** | Esconde os painéis de enquete que aparecem durante alguns programas. |
 | **Ocultar vitrines de produtos** | Esconde os painéis de produtos à venda que aparecem por cima do vídeo em alguns programas. |
 | **Remover anúncios** | Remove os anúncios que o Globoplay mostra: antes e durante os vídeos, ao pausar e em banners e outros espaços de propaganda no app. Os comerciais que fazem parte da programação ao vivo continuam aparecendo. |
+
+---
+
+## SBT+ (br.com.sbt.mais)
+
+**Supported versions:** `experimental 1.8.27`
+
+| Patch | Details |
+|---|---|
+| **Bloquear notificações por push (celular)** | O app deixa de receber notificações por push, incluindo as promocionais e qualquer outra que o serviço envie. |
+| **Bloquear telemetria e rastreadores (celular)** | Desativa o envio de dados de uso e erro: Firebase, Sentry, AppsFlyer, comScore e o plugin NPAW de analíticos de vídeo. |
+| **Desativar compartilhamento P2P (celular)** | Impede que o app envie trechos do vídeo para outros usuários pela sua conexão durante a reprodução ao vivo. O vídeo continua vindo direto do servidor. |
+| **Permitir versão modificada (celular)** | Desativa a verificação local de integridade do app (Pairip), que impede a execução de builds modificados. Sem este patch, qualquer build do SBT+ com patches fecha ao abrir. Não altera conteúdo, login nem streams; só permite que o app modificado execute. |
+| **Remover anúncio de pausa nos vídeos (celular)** | Impede que um anúncio em tela cheia apareça ao pausar a reprodução de vídeos sob demanda. |
+
+---
+
+## SBT+ (Android TV) (br.com.sbt.mais)
+
+**Supported versions:** `experimental 1.27.42`
+
+| Patch | Details |
+|---|---|
+| **Bloquear analíticos (Android TV)** | Remove o rastreamento de uso do app: o provedor de analíticos da plataforma e o plugin NPAW que reporta a reprodução de vídeo. |
+| **Desativar compartilhamento P2P (Android TV)** | Impede que o app compartilhe trechos do vídeo com outros usuários pela sua conexão. O vídeo continua vindo direto do servidor. |
+| **Permitir versão modificada (Android TV)** | Desativa a verificação local de integridade do app (Pairip), que impede a execução de builds modificados. Sem este patch, qualquer build do SBT+ com patches fecha ao abrir. Não altera conteúdo, login nem streams; só permite que o app modificado execute. |
 
 ---

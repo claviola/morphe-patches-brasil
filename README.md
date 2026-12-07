@@ -52,12 +52,14 @@ https://github.com/claviola/morphe-patches-brasil
 ## 🩹 Lista de patches
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.6](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**20 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.7](https://github.com/claviola/morphe-patches-brasil/releases/tag/v1.0.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**28 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Globoplay**](PATCHES.md#globoplay-comgloboglobotv) | 10 | `experimental 3.567.0` | [`com.globo.globotv`](https://play.google.com/store/apps/details?id=com.globo.globotv) |
 | 2 | [**Globoplay (Android TV)**](PATCHES.md#globoplay-android-tv-comgloboglobotv) | 10 | `2.358.0`, `experimental 2.359.0` | [`com.globo.globotv`](https://play.google.com/store/apps/details?id=com.globo.globotv) |
+| 3 | [**SBT+**](PATCHES.md#sbt-brcomsbtmais) | 5 | `experimental 1.8.27` | [`br.com.sbt.mais`](https://play.google.com/store/apps/details?id=br.com.sbt.mais) |
+| 4 | [**SBT+ (Android TV)**](PATCHES.md#sbt-android-tv-brcomsbtmais) | 3 | `experimental 1.27.42` | [`br.com.sbt.mais`](https://play.google.com/store/apps/details?id=br.com.sbt.mais) |
 <!-- PATCHES_END -->
 
 ## 🔧 Notas técnicas

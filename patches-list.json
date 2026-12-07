@@ -1,7 +1,36 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.6",
+  "version": "1.0.0-dev.7",
   "patches": [
+    {
+      "name": "Bloquear analíticos (Android TV)",
+      "description": "Remove o rastreamento de uso do app: o provedor de analíticos da plataforma e o plugin NPAW que reporta a reprodução de vídeo.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.27.42",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Bloquear marketing por push e mensagens no app",
       "description": "Bloqueia notificações e mensagens promocionais da Globo dentro do app. O app deixa de receber notificações por push, incluindo as que não são de marketing.",
@@ -21,6 +50,35 @@
           "targets": [
             {
               "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bloquear notificações por push (celular)",
+      "description": "O app deixa de receber notificações por push, incluindo as promocionais e qualquer outra que o serviço envie.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.8.27",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -98,6 +156,35 @@
       ]
     },
     {
+      "name": "Bloquear telemetria e rastreadores (celular)",
+      "description": "Desativa o envio de dados de uso e erro: Firebase, Sentry, AppsFlyer, comScore e o plugin NPAW de analíticos de vídeo.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.8.27",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Desativar a proteção de tela",
       "description": "Desativa a proteção de tela do próprio Globoplay e a busca de conteúdo para ela.",
       "default": false,
@@ -123,6 +210,64 @@
             },
             {
               "version": "2.359.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Desativar compartilhamento P2P (Android TV)",
+      "description": "Impede que o app compartilhe trechos do vídeo com outros usuários pela sua conexão. O vídeo continua vindo direto do servidor.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.27.42",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Desativar compartilhamento P2P (celular)",
+      "description": "Impede que o app envie trechos do vídeo para outros usuários pela sua conexão durante a reprodução ao vivo. O vídeo continua vindo direto do servidor.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.8.27",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -676,6 +821,93 @@
           "targets": [
             {
               "version": "3.567.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Permitir versão modificada (Android TV)",
+      "description": "Desativa a verificação local de integridade do app (Pairip), que impede a execução de builds modificados. Sem este patch, qualquer build do SBT+ com patches fecha ao abrir. Não altera conteúdo, login nem streams; só permite que o app modificado execute.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.27.42",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Permitir versão modificada (celular)",
+      "description": "Desativa a verificação local de integridade do app (Pairip), que impede a execução de builds modificados. Sem este patch, qualquer build do SBT+ com patches fecha ao abrir. Não altera conteúdo, login nem streams; só permite que o app modificado execute.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.8.27",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remover anúncio de pausa nos vídeos (celular)",
+      "description": "Impede que um anúncio em tela cheia apareça ao pausar a reprodução de vídeos sob demanda.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "br.com.sbt.mais",
+          "name": "SBT+",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0056A8",
+          "signatures": [
+            "ef7da6ec54cdfb9fd407f5f664c0bf3bcd44978e23dda21ee2aeef041afe5c26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.8.27",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,

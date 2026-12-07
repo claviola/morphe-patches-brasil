@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)
+
+### ✨ New Features
+
+* SBT+ support (Pairip startup restore, telemetry, pause-ad, push and P2P patches) ([1c7542a](https://github.com/claviola/morphe-patches-brasil/commit/1c7542a3c24365e6b4943fe83023a8e36261d26e))
+
 ## [1.0.0-dev.6](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-04)
 
 ### ✨ New Features
