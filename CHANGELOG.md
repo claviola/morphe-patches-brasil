@@ -1,3 +1,9 @@
+## [1.0.0-dev.9](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* SBT+ phone all-defaults crash — disable Firebase telemetry via manifest opt-out flags ([76a6fa2](https://github.com/claviola/morphe-patches-brasil/commit/76a6fa2c7d21524f60bf4be7d41027316affd0fb))
+
 ## [1.0.0-dev.8](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)
 
 ### 🐛 Bug Fixes
