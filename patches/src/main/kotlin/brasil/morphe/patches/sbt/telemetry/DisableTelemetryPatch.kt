@@ -19,21 +19,22 @@ import java.util.logging.Logger
 private val logger: Logger = Logger.getLogger("DisableTelemetryPatch")
 
 /**
- * Firebase components that exist only to collect telemetry. Kept on purpose:
- * remoteconfig (product feature flags), abt (required by remoteconfig),
- * auth (login), messaging (push), installations/common/datatransport
- * (shared Firebase plumbing other components need).
+ * Opt-out manifest meta-data flags that disable automatic data collection
+ * for Firebase Crashlytics, Analytics, Performance Monitoring and Sessions.
+ * Keeping the components registered in ComponentDiscoveryService prevents
+ * NullPointerException and MissingDependencyException when the app or its
+ * DI graph resolves them at startup (e.g. FirebaseCrashlytics.getInstance()
+ * in the app logger during Hilt initialization).
  */
-private val FIREBASE_REGISTRARS_TO_REMOVE = setOf(
-    "com.google.firebase.components:com.google.firebase.crashlytics.ktx.FirebaseCrashlyticsKtxRegistrar",
-    "com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar",
-    "com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar",
-    "com.google.firebase.components:com.google.firebase.analytics.ktx.FirebaseAnalyticsLegacyRegistrar",
-    "com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar",
-    "com.google.firebase.components:com.google.firebase.perf.ktx.FirebasePerfLegacyRegistrar",
-    "com.google.firebase.components:com.google.firebase.perf.FirebasePerfKtxRegistrar",
-    "com.google.firebase.components:com.google.firebase.perf.FirebasePerfRegistrar",
-    "com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar",
+private val FIREBASE_DISABLE_METADATA = mapOf(
+    "firebase_crashlytics_collection_enabled" to "false",
+    "firebase_analytics_collection_enabled" to "false",
+    "firebase_analytics_collection_deactivated" to "true",
+    "google_analytics_adid_collection_enabled" to "false",
+    "google_analytics_automatic_screen_reporting_enabled" to "false",
+    "firebase_performance_collection_enabled" to "false",
+    "firebase_performance_collection_deactivated" to "true",
+    "firebase_sessions_enabled" to "false",
 )
 
 private val COMPONENTS_TO_REMOVE = setOf(
@@ -54,9 +55,8 @@ private val PERMISSIONS_TO_REMOVE = setOf(
  * Manifest edits for the phone build:
  *  - strips every `io.sentry.*` meta-data entry, which disables Sentry's
  *    auto-init (no DSN, no init);
- *  - drops the telemetry-only Firebase registrars from
- *    ComponentDiscoveryService, so Crashlytics/Analytics/Perf/Sessions never
- *    start;
+ *  - injects opt-out meta-data disabling Crashlytics, Analytics, Performance
+ *    and Sessions data collection while keeping components present for DI;
  *  - removes the Google Analytics measurement service/receiver/job service;
  *  - removes the ad-id / adservices permissions.
  */
@@ -66,37 +66,45 @@ private val disableTelemetryManifestPatch = resourcePatch {
             val application = document.getElementsByTagName("application").item(0) as? Element
                 ?: throw PatchException("<application> not found in AndroidManifest.xml")
 
-            // Sentry meta-data (any io.sentry.* name) and telemetry Firebase
-            // registrars live under <application> and under the
-            // ComponentDiscoveryService <service>.
+            // Strip Sentry meta-data (any io.sentry.* name).
             val metaDataNodes = application.getElementsByTagName("meta-data")
             var sentryRemoved = 0
-            var registrarRemoved = 0
             for (i in metaDataNodes.length - 1 downTo 0) {
                 val element = metaDataNodes.item(i) as Element
                 val name = element.getAttribute("android:name") ?: continue
-                when {
-                    name.startsWith("io.sentry.") -> {
-                        element.parentNode.removeChild(element)
-                        sentryRemoved++
-                    }
-                    name in FIREBASE_REGISTRARS_TO_REMOVE -> {
-                        element.parentNode.removeChild(element)
-                        registrarRemoved++
-                    }
+                if (name.startsWith("io.sentry.")) {
+                    element.parentNode.removeChild(element)
+                    sentryRemoved++
                 }
             }
             if (sentryRemoved == 0) {
                 throw PatchException("No io.sentry.* meta-data found in AndroidManifest.xml")
             }
             logger.info("Removed $sentryRemoved io.sentry.* meta-data entries")
-            if (registrarRemoved != FIREBASE_REGISTRARS_TO_REMOVE.size) {
-                throw PatchException(
-                    "Expected ${FIREBASE_REGISTRARS_TO_REMOVE.size} telemetry Firebase " +
-                        "registrars, removed $registrarRemoved",
-                )
+
+            // Inject Firebase opt-out meta-data.
+            val existingMetaData = mutableMapOf<String, Element>()
+            val currentMetaDataNodes = application.getElementsByTagName("meta-data")
+            for (i in 0 until currentMetaDataNodes.length) {
+                val element = currentMetaDataNodes.item(i) as Element
+                val name = element.getAttribute("android:name")
+                if (!name.isNullOrEmpty()) {
+                    existingMetaData[name] = element
+                }
             }
-            logger.info("Removed $registrarRemoved telemetry Firebase registrars")
+            FIREBASE_DISABLE_METADATA.forEach { (name, value) ->
+                val existing = existingMetaData[name]
+                if (existing != null) {
+                    existing.setAttribute("android:value", value)
+                    logger.info("Updated manifest meta-data: $name=$value")
+                } else {
+                    val metaData = document.createElement("meta-data")
+                    metaData.setAttribute("android:name", name)
+                    metaData.setAttribute("android:value", value)
+                    application.appendChild(metaData)
+                    logger.info("Added manifest meta-data: $name=$value")
+                }
+            }
 
             listOf("service", "receiver").forEach { tag ->
                 val nodes = application.getElementsByTagName(tag)
