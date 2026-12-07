@@ -1,3 +1,9 @@
+## [1.0.0-dev.8](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* SBT+ phone launch crash (keep Firebase ABT) and TV native-VM neutralisation ([f5d7860](https://github.com/claviola/morphe-patches-brasil/commit/f5d7860286121b309c14078a8c89a5475a505cda))
+
 ## [1.0.0-dev.7](https://github.com/claviola/morphe-patches-brasil/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-07)
 
 ### ✨ New Features
